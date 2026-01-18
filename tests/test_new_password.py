@@ -8,6 +8,18 @@ def test_password_characters():
     for char in password:
         assert char in valid_characters
 
+def test_pass_len():
+    n = 55
+    password = generate_password(n)
+    assert len(password) == n
+
+def test_pass_variance():
+    n = 55
+    password1 = generate_password(n)
+    password2 = generate_password(n)
+    assert password1 != password2
+
+
 """
 Aşağıda önerilenlerden birini kullanarak başka bir test yazın. Alternatif olarak, kendi testinizi de oluşturabilirsiniz!
 Daha fazla test yazabilirseniz harika olur!
